@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FELT_WRAP — 최상의 퀄리티 차량 랩핑</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1A3D2B;
+      --green-darker: #0F2419;
+      --neon: #B8FF00;
+      --font: 'Noto Sans KR', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--green-darker);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      width: 100%;
+      /* Maintain image aspect ratio: 이미지가 width에 맞게 height auto로 채워짐 */
+      line-height: 0;
+    }
+
+    .hero-img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /*
+     * 투명 클릭 영역 — 이미지 위에 절대 위치
+     * 좌표는 이미지 크기(1426×396) 기준 퍼센트
+     */
+    .hotspot {
+      position: absolute;
+      cursor: pointer;
+      border-radius: 4px;
+      transition: background 0.15s;
+    }
+
+    /* 개발 확인용: hover 시 반투명 노란 하이라이트 */
+    .hotspot:hover {
+      background: rgba(184, 255, 0, 0.18);
+      outline: 2px solid rgba(184, 255, 0, 0.5);
+    }
+
+    /* 상담 및 시공문의 / 교육문의 타원 배지 */
+    .hs-contact {
+      left: 12.5%; top: 87.5%;
+      width: 8%; height: 10.5%;
+      border-radius: 30px;
+    }
+
+    /* 전화번호 010.8330.8286 */
+    .hs-phone {
+      left: 21.2%; top: 88%;
+      width: 16%; height: 9%;
+    }
+
+    /* 인스타그램 원형 아이콘 */
+    .hs-insta {
+      left: 62%; top: 86%;
+      width: 3.5%; height: 12%;
+      border-radius: 50%;
+    }
+
+    /* 네이버 톡톡 (채팅) 원형 아이콘 */
+    .hs-chat {
+      left: 66%; top: 86%;
+      width: 3.5%; height: 12%;
+      border-radius: 50%;
+    }
+
+    /* 카카오톡 원형 아이콘 */
+    .hs-kakao {
+      left: 70%; top: 86%;
+      width: 3.5%; height: 12%;
+      border-radius: 50%;
+    }
+
+    /* 네이버 N 시공예약 버튼 */
+    .hs-reservation {
+      left: 74%; top: 86%;
+      width: 8.5%; height: 12%;
+      border-radius: 6px;
+    }
+
+    /* ── BOTTOM TAB BAR ── */
+    .tab-bar {
+      background: #fff;
+      border-top: 1px solid #e0e0e0;
+      display: flex;
+      flex-shrink: 0;
+    }
+
+    .tab-bar a {
+      flex: 1;
+      padding: 16px 8px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 500;
+      color: #333;
+      border-right: 1px solid #eee;
+      transition: color 0.15s, background 0.15s;
+      white-space: nowrap;
+    }
+
+    .tab-bar a:last-child { border-right: none; }
+
+    .tab-bar a:hover {
+      color: var(--green-dark);
+      background: #f4f9f6;
+      font-weight: 700;
+    }
+
+    /* ── 모바일 ── */
+    @media (max-width: 768px) {
+      .tab-bar a { font-size: 12px; padding: 12px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HERO: 이미지 + 클릭 영역 오버레이 ── -->
+<div class="hero">
+  <img class="hero-img" src="images/0.jpg" alt="FELT_WRAP 배너">
+
+  <!-- 상담 및 시공문의 / 교육문의 배지 -->
+  <a class="hotspot hs-contact" href="pages/contact.html" title="상담 및 시공문의 / 교육문의"></a>
+
+  <!-- 전화번호 -->
+  <a class="hotspot hs-phone" href="tel:01083308286" title="전화 상담: 010-8330-8286"></a>
+
+  <!-- 인스타그램 -->
+  <a class="hotspot hs-insta" href="pages/sns-insta.html" title="인스타그램"></a>
+
+  <!-- 네이버 톡톡 -->
+  <a class="hotspot hs-chat" href="pages/sns-talk.html" title="네이버 톡톡"></a>
+
+  <!-- 카카오톡 -->
+  <a class="hotspot hs-kakao" href="pages/sns-kakao.html" title="카카오톡"></a>
+
+  <!-- 네이버 시공예약 -->
+  <a class="hotspot hs-reservation" href="pages/reservation.html" title="네이버 시공예약"></a>
+</div>
+
+<!-- ── 하단 탭 바 ── -->
+<nav class="tab-bar">
+  <a href="pages/intro.html">랩핑지 소개</a>
+  <a href="pages/car.html">자동차랩핑</a>
+  <a href="pages/point.html">포인트랩핑</a>
+  <a href="pages/bike.html">바이크랩핑</a>
+  <a href="pages/ad.html">광고랩핑</a>
+</nav>
+
+</body>
+</html>

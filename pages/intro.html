@@ -1,0 +1,127 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>랩핑지 소개 — FELT_WRAP</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --green-dark: #1A3D2B;
+      --green-darker: #0F2419;
+      --neon: #B8FF00;
+      --font: 'Noto Sans KR', sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--green-darker); color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Header */
+    .site-header {
+      background: var(--green-dark);
+      height: 72px;
+      padding: 0 32px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-shrink: 0;
+    }
+    .logo-link { display: flex; align-items: center; gap: 10px; }
+    .logo-link img { height: 36px; object-fit: contain; filter: brightness(0) invert(1); }
+    .logo-link span { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
+    .btn-home {
+      background: var(--neon); color: #0F2419; font-weight: 700;
+      padding: 7px 16px; border-radius: 4px; font-size: 14px;
+      transition: filter 0.15s; white-space: nowrap;
+    }
+    .btn-home:hover { filter: brightness(1.1); }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
+    .nav-links a {
+      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15);
+      color: #fff; font-size: 13px; padding: 6px 14px; border-radius: 4px;
+      transition: background 0.15s, color 0.15s; white-space: nowrap;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--neon); color: #0F2419; font-weight: 700; border-color: var(--neon);
+    }
+
+    /* Main */
+    .page-main {
+      flex: 1;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; padding: 60px 20px;
+    }
+    .page-title {
+      font-size: 48px; font-weight: 900; color: #fff;
+      position: relative; display: inline-block;
+    }
+    .page-title::after {
+      content: ''; display: block; height: 3px;
+      background: var(--neon); border-radius: 2px; margin-top: 10px;
+    }
+    .page-sub {
+      font-size: 17px; color: rgba(255,255,255,0.5);
+      margin: 20px 0 36px;
+    }
+    .btn-back {
+      display: inline-block;
+      background: var(--neon); color: #0F2419; font-weight: 700;
+      font-size: 15px; padding: 12px 32px; border-radius: 6px;
+      transition: filter 0.15s;
+    }
+    .btn-back:hover { filter: brightness(1.1); }
+
+    /* Footer */
+    .site-footer {
+      background: #091510; border-top: 1px solid rgba(255,255,255,0.07);
+      text-align: center; padding: 16px;
+      font-size: 12px; color: rgba(255,255,255,0.5);
+    }
+
+    /* Bottom tab bar */
+    .tab-bar { background: #fff; border-top: 1px solid #e0e0e0; display: flex; flex-shrink: 0; }
+    .tab-bar a {
+      flex: 1; padding: 14px 8px; text-align: center;
+      font-size: 14px; font-weight: 500; color: #333;
+      border-right: 1px solid #eee; transition: color 0.15s, background 0.15s; white-space: nowrap;
+    }
+    .tab-bar a:last-child { border-right: none; }
+    .tab-bar a:hover, .tab-bar a.active { color: var(--green-dark); background: #f4f9f6; font-weight: 700; }
+
+    @media (max-width: 768px) {
+      .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
+      .nav-links { display: none; }
+      .page-title { font-size: 32px; }
+      .tab-bar a { font-size: 12px; padding: 12px 4px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <a class="logo-link" href="../index.html">
+    <img src="../images/로고.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
+    <span>FELT_WRAP</span>
+  </a>
+  <a class="btn-home" href="../index.html">← 홈</a>
+  <nav class="nav-links">
+    <a href="intro.html" class="active">랩핑지 소개</a>
+    <a href="car.html">자동차랩핑</a>
+    <a href="point.html">포인트랩핑</a>
+    <a href="bike.html">바이크랩핑</a>
+    <a href="ad.html">광고랩핑</a>
+  </nav>
+</header>
+
+<main class="page-main">
+  <h1 class="page-title">랩핑지 소개</h1>
+  <p class="page-sub">준비 중입니다. 곧 업데이트됩니다.</p>
+  <a class="btn-back" href="../index.html">← 홈으로 돌아가기</a>
+</main>
+
+<footer class="site-footer">
+  © 2026 FELT_WRAP | 경기도 양주시 은현면 운하로 103, 2층 201호 | 010.8330.8286
+</footer>
+
+</body>
+</html>
