@@ -2,7 +2,8 @@
   "permissions": {
     "allow": [
       "Bash(Test-Path *)",
-      "PowerShell(Copy-Item *)"
+      "PowerShell(Copy-Item *)",
+      "WebFetch(domain:www.wrapstyle.com)"
     ]
   }
 }

@@ -1,239 +1,427 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>시공예약 — FELT_WRAP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green-dark: #1A3D2B;
-      --green-darker: #0F2419;
-      --neon: #B8FF00;
-      --font: 'Noto Sans KR', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font); background: var(--green-darker); color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
-    a { text-decoration: none; color: inherit; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>시공예약 — FELT_WRAP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07100a;
+        --bg-surface: #0e1b11;
+        --bg-elevated: #172c1c;
+        --accent: #b8ff00;
+        --text: #edf1ea;
+        --text-mid: rgba(237, 241, 234, 0.52);
+        --text-low: rgba(237, 241, 234, 0.26);
+        --border: rgba(255, 255, 255, 0.07);
+        --font: "Inter", "Noto Sans KR", sans-serif;
+      }
 
-    /* Header */
-    .site-header {
-      background: var(--green-dark);
-      height: 72px;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-shrink: 0;
-    }
-    .logo-link { display: flex; align-items: center; gap: 10px; }
-    .logo-link img { height: 36px; object-fit: contain; filter: brightness(0) invert(1); }
-    .logo-link span { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
-    .btn-home {
-      background: var(--neon); color: #0F2419; font-weight: 700;
-      padding: 7px 16px; border-radius: 4px; font-size: 14px;
-      transition: filter 0.15s; white-space: nowrap;
-    }
-    .btn-home:hover { filter: brightness(1.1); }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
-    .nav-links a {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15);
-      color: #fff; font-size: 13px; padding: 6px 14px; border-radius: 4px;
-      transition: background 0.15s, color 0.15s; white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: var(--neon); color: #0F2419; font-weight: 700; border-color: var(--neon);
-    }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
 
-    /* Main */
-    .sub-content {
-      flex: 1;
-      background: var(--green-darker);
-      min-height: calc(100vh - 72px - 52px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 60px 20px;
-    }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
 
-    .page-title {
-      font-size: 42px;
-      font-weight: 900;
-      color: #fff;
-      position: relative;
-      display: inline-block;
-      margin-bottom: 12px;
-    }
-    .page-title::after {
-      content: '';
-      position: absolute;
-      left: 0;
-      bottom: -8px;
-      width: 100%;
-      height: 3px;
-      background: var(--neon);
-      border-radius: 2px;
-    }
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
 
-    .sub-desc {
-      font-size: 15px;
-      color: rgba(255,255,255,0.6);
-      margin-top: 20px;
-      margin-bottom: 48px;
-      text-align: center;
-    }
+      /* ── HEADER ── */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(7, 16, 10, 0.92);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        height: 68px;
+        padding: 0 40px;
+        display: flex;
+        align-items: center;
+        flex-shrink: 0;
+      }
 
-    /* SNS Cards */
-    .sns-grid {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
+      .logo-link {
+        display: flex;
+        align-items: center;
+        margin-right: 28px;
+        flex-shrink: 0;
+      }
+      .logo-link span {
+        font-family: "Inter", sans-serif;
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: 1.5px;
+        color: var(--text);
+      }
+      .logo-link .logo-dot {
+        color: var(--accent);
+      }
+      .logo-link img {
+        display: none;
+      }
 
-    .sns-card {
-      width: 200px;
-      background: var(--green-dark);
-      border-radius: 14px;
-      padding: 36px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      text-decoration: none;
-      cursor: pointer;
-      border: 1.5px solid rgba(255,255,255,0.08);
-      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      color: inherit;
-    }
-    .sns-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 14px 36px rgba(0,0,0,0.4);
-      border-color: rgba(184,255,0,0.4);
-    }
+      .header-sep {
+        width: 1px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.12);
+        margin: 0 20px 0 0;
+        flex-shrink: 0;
+      }
 
-    .sns-icon {
-      width: 60px;
-      height: 60px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-    .sns-icon img { width: 34px; height: 34px; object-fit: contain; }
+      .btn-home {
+        font-size: 12.5px;
+        font-weight: 500;
+        color: var(--text-mid);
+        white-space: nowrap;
+        transition: color 0.15s;
+      }
+      .btn-home:hover {
+        color: var(--text);
+      }
 
-    .sns-name { font-size: 16px; font-weight: 700; color: #fff; }
-    .sns-desc { font-size: 12px; color: rgba(255,255,255,0.5); }
-    .sns-badge {
-      background: rgba(184,255,0,0.12);
-      border: 1px solid rgba(184,255,0,0.3);
-      color: var(--neon);
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 12px;
-      border-radius: 20px;
-    }
+      .nav-links {
+        display: flex;
+        gap: 2px;
+        margin-left: auto;
+      }
+      .nav-links a {
+        font-size: 13px;
+        font-weight: 500;
+        color: var(--text-mid);
+        padding: 7px 13px;
+        border-radius: 6px;
+        transition:
+          color 0.15s,
+          background 0.15s;
+        white-space: nowrap;
+        background: none;
+        border: none;
+      }
+      .nav-links a:hover {
+        color: var(--accent);
+        background: rgba(184, 255, 0, 0.07);
+        font-weight: 600;
+      }
 
-    /* Phone box */
-    .phone-box {
-      margin-top: 40px;
-      background: rgba(184,255,0,0.05);
-      border: 1px dashed rgba(184,255,0,0.25);
-      border-radius: 10px;
-      padding: 20px 40px;
-      text-align: center;
-    }
-    .phone-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
-    .phone-number { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
+      /* ── MAIN ── */
+      .sub-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 64px 20px;
+      }
 
+      .page-title {
+        font-family: "Inter", "Noto Sans KR", sans-serif;
+        font-size: 34px;
+        font-weight: 900;
+        letter-spacing: -0.5px;
+        color: var(--text);
+        position: relative;
+        display: inline-block;
+        margin-bottom: 14px;
+      }
+      .page-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: -7px;
+        width: 28px;
+        height: 2.5px;
+        background: var(--accent);
+        border-radius: 2px;
+      }
 
-    /* Footer */
-    .site-footer {
-      background: #091510; border-top: 1px solid rgba(255,255,255,0.07);
-      text-align: center; padding: 16px;
-      font-size: 12px; color: rgba(255,255,255,0.5);
-    }
+      .sub-desc {
+        font-size: 14px;
+        color: var(--text-mid);
+        margin-top: 22px;
+        margin-bottom: 48px;
+        text-align: center;
+        line-height: 1.6;
+      }
 
-    @media (max-width: 768px) {
-      .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
-      .nav-links { display: none; }
-      .sns-grid { flex-direction: column; align-items: center; }
-      .sns-card { width: 100%; max-width: 300px; }
-      .phone-box { padding: 16px 20px; }
-      .popup-box { padding: 28px 24px; }
-    }
-  </style>
-</head>
-<body>
+      /* ── SNS CARDS ── */
+      .sns-grid {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
 
-<header class="site-header">
-  <a class="logo-link" href="../index.html">
-    <img src="../images/logo.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
-    <span>FELT_WRAP</span>
-  </a>
-  <a class="btn-home" href="../index.html">← 홈</a>
-  <nav class="nav-links">
-    <a href="intro.html">랩핑지 소개</a>
-    <a href="car.html">자동차랩핑</a>
-    <a href="point.html">포인트랩핑</a>
-    <a href="bike.html">바이크랩핑</a>
-    <a href="ad.html">광고랩핑</a>
-  </nav>
-</header>
+      .sns-card {
+        width: 186px;
+        background: var(--bg-surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 34px 18px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        cursor: pointer;
+        transition:
+          transform 0.22s ease,
+          box-shadow 0.22s ease,
+          border-color 0.22s ease;
+        color: inherit;
+      }
+      .sns-card:hover {
+        transform: translateY(-5px);
+        box-shadow:
+          0 16px 40px rgba(0, 0, 0, 0.42),
+          0 0 0 1px rgba(184, 255, 0, 0.18);
+        border-color: rgba(184, 255, 0, 0.15);
+      }
 
-<main class="sub-content">
-  <h1 class="page-title">시공예약</h1>
-  <p class="sub-desc">아래 채널로 문의 주시면 빠르게 상담해 드립니다.</p>
+      .sns-icon {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .sns-icon img {
+        width: 30px;
+        height: 30px;
+        object-fit: contain;
+      }
 
-  <div class="sns-grid">
+      .sns-name {
+        font-family: "Inter", sans-serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.1px;
+      }
+      .sns-desc {
+        font-size: 12px;
+        color: var(--text-mid);
+        margin-top: -4px;
+      }
+      .sns-badge {
+        background: rgba(184, 255, 0, 0.08);
+        border: 1px solid rgba(184, 255, 0, 0.2);
+        color: var(--accent);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        padding: 4px 12px;
+        border-radius: 20px;
+        margin-top: 2px;
+      }
 
-    <!-- 인스타그램 -->
-    <a href="https://www.instagram.com/felt_wrap/" target="_blank" rel="noopener noreferrer" class="sns-card">
-      <div class="sns-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
-        <img src="../images/인스타.png" alt="Instagram"
-             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5&quot;></rect><path d=&quot;M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z&quot;></path><line x1=&quot;17.5&quot; y1=&quot;6.5&quot; x2=&quot;17.51&quot; y2=&quot;6.5&quot;></line></svg>'">
+      /* ── PHONE BOX ── */
+      .phone-box {
+        margin-top: 36px;
+        background: rgba(184, 255, 0, 0.03);
+        border: 1px solid rgba(184, 255, 0, 0.1);
+        border-radius: 12px;
+        padding: 20px 44px;
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 6px;
+      }
+      .phone-label {
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-low);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .phone-number {
+        font-family: "Inter", sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: 0.5px;
+      }
+
+      /* ── FOOTER ── */
+      .site-footer {
+        background: #040b06;
+        border-top: 1px solid var(--border);
+        text-align: center;
+        padding: 18px;
+        font-size: 12px;
+        color: var(--text-low);
+        letter-spacing: 0.3px;
+      }
+
+      @media (max-width: 768px) {
+        .site-header {
+          padding: 0 16px;
+        }
+        .nav-links {
+          display: none;
+        }
+        .sns-grid {
+          flex-direction: column;
+          align-items: center;
+        }
+        .sns-card {
+          width: 100%;
+          max-width: 300px;
+        }
+        .phone-box {
+          padding: 18px 24px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo-link" href="../index.html">
+        <span>FELT<span class="logo-dot">_</span>WRAP</span>
+      </a>
+      <div class="header-sep"></div>
+      <a class="btn-home" href="../index.html">← Home</a>
+      <nav class="nav-links">
+        <a href="intro.html">랩핑지 소개</a>
+        <a href="car.html">자동차랩핑</a>
+        <a href="point.html">포인트랩핑</a>
+        <a href="bike.html">바이크랩핑</a>
+        <a href="ad.html">광고랩핑</a>
+      </nav>
+    </header>
+
+    <main class="sub-content">
+      <h1 class="page-title">시공예약</h1>
+      <p class="sub-desc">아래 채널로 문의 주시면 빠르게 상담해 드립니다.</p>
+
+      <div class="sns-grid">
+        <!-- Instagram -->
+        <a
+          href="https://www.instagram.com/felt_wrap/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sns-card"
+        >
+          <div
+            class="sns-icon"
+            style="
+              background: linear-gradient(
+                135deg,
+                #f09433,
+                #e6683c,
+                #dc2743,
+                #cc2366,
+                #bc1888
+              );
+            "
+          >
+            <img
+              src="../images/인스타.png"
+              alt="Instagram"
+              onerror="
+                this.outerHTML =
+                  '<svg width=&quot;28&quot; height=&quot;28&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5&quot;></rect><path d=&quot;M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z&quot;></path><line x1=&quot;17.5&quot; y1=&quot;6.5&quot; x2=&quot;17.51&quot; y2=&quot;6.5&quot;></line></svg>'
+              "
+            />
+          </div>
+          <span class="sns-name">Instagram</span>
+          <span class="sns-desc">@felt_wrap</span>
+          <span class="sns-badge">바로가기 →</span>
+        </a>
+
+        <!-- Naver TalkTalk -->
+        <a
+          href="https://talk.naver.com/ct/wzvzn1m?frm=home"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sns-card"
+        >
+          <div class="sns-icon" style="background: #03c75a">
+            <img
+              src="../images/네이버톡톡.png"
+              alt="네이버 톡톡"
+              onerror="
+                this.outerHTML =
+                  '<svg width=&quot;28&quot; height=&quot;28&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z&quot;></path></svg>'
+              "
+            />
+          </div>
+          <span class="sns-name">네이버 톡톡</span>
+          <span class="sns-desc">빠른 채팅 상담</span>
+          <span class="sns-badge">바로가기 →</span>
+        </a>
+
+        <!-- KakaoTalk -->
+        <a
+          href="https://place.map.kakao.com/1817357630#blogreview"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="sns-card"
+        >
+          <div class="sns-icon" style="background: #fee500">
+            <img
+              src="../images/카톡.png"
+              alt="카카오톡"
+              onerror="
+                this.outerHTML =
+                  '<svg width=&quot;28&quot; height=&quot;28&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#3C1E1E&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M12 3C6.48 3 2 6.69 2 11.25c0 2.88 1.73 5.42 4.35 6.97L5.5 21l4.13-2.16C10.37 19.28 11.17 19.5 12 19.5c5.52 0 10-3.69 10-8.25S17.52 3 12 3z&quot;></path></svg>'
+              "
+            />
+          </div>
+          <span class="sns-name">카카오톡</span>
+          <span class="sns-desc">카카오 채널 상담</span>
+          <span class="sns-badge">바로가기 →</span>
+        </a>
       </div>
-      <span class="sns-name">Instagram</span>
-      <span class="sns-desc">@feltwrap</span>
-      <span class="sns-badge">바로가기 →</span>
-    </a>
 
-    <!-- 네이버 톡톡 -->
-    <a href="https://talk.naver.com/ct/wzvzn1m?frm=home" target="_blank" rel="noopener noreferrer" class="sns-card">
-      <div class="sns-icon" style="background: #03C75A;">
-        <img src="../images/네이버톡톡.png" alt="네이버 톡톡"
-             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z&quot;></path></svg>'">
+      <div class="phone-box">
+        <span class="phone-label">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="rgba(184,255,0,0.55)"
+            stroke-width="1.8"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.71 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.91.35 1.85.58 2.81.71a2 2 0 0 1 1.72 2.04z"
+            />
+          </svg>
+          전화 직접 문의
+        </span>
+        <span class="phone-number">010.8330.8286</span>
       </div>
-      <span class="sns-name">네이버 톡톡</span>
-      <span class="sns-desc">빠른 채팅 상담</span>
-      <span class="sns-badge">바로가기 →</span>
-    </a>
+    </main>
 
-    <!-- 카카오톡 -->
-    <a href="https://place.map.kakao.com/1817357630#blogreview" target="_blank" rel="noopener noreferrer" class="sns-card">
-      <div class="sns-icon" style="background: #FEE500;">
-        <img src="../images/카톡.png" alt="카카오톡"
-             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#3C1E1E&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M12 3C6.48 3 2 6.69 2 11.25c0 2.88 1.73 5.42 4.35 6.97L5.5 21l4.13-2.16C10.37 19.28 11.17 19.5 12 19.5c5.52 0 10-3.69 10-8.25S17.52 3 12 3z&quot;></path></svg>'">
-      </div>
-      <span class="sns-name">카카오톡</span>
-      <span class="sns-desc">카카오 채널 상담</span>
-      <span class="sns-badge">바로가기 →</span>
-    </a>
-
-  </div>
-
-  <div class="phone-box">
-    <p class="phone-label">📞 전화 직접 문의</p>
-    <p class="phone-number">010.8330.8286</p>
-  </div>
-</main>
-
-<footer class="site-footer">
-  © 2026 FELT_WRAP | 경기도 양주시 은현면 운하로 103, 2층 201호 | 010.8330.8286
-</footer>
-
-
-</body>
+    <footer class="site-footer">
+      © 2026 FELT_WRAP &nbsp;|&nbsp; 경기도 양주시 은현면 운하로 103, 2층 201호
+      &nbsp;|&nbsp; 010.8330.8286
+    </footer>
+  </body>
 </html>

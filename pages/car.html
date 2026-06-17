@@ -1,290 +1,308 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>자동차랩핑 — FELT_WRAP</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green-dark: #1A3D2B;
-      --green-darker: #0F2419;
-      --neon: #B8FF00;
-      --font: 'Noto Sans KR', sans-serif;
-    }
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: var(--font); background: var(--green-darker); color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
-    a { text-decoration: none; color: inherit; }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>자동차랩핑 — FELT_WRAP</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07100a;
+        --bg-surface: #0e1b11;
+        --accent: #b8ff00;
+        --text: #edf1ea;
+        --text-mid: rgba(237,241,234,0.52);
+        --text-low: rgba(237,241,234,0.26);
+        --border: rgba(255,255,255,0.07);
+        --font: "Inter", "Noto Sans KR", sans-serif;
+      }
 
-    /* Header */
-    .site-header {
-      background: var(--green-dark);
-      height: 72px;
-      padding: 0 32px;
-      display: flex;
-      align-items: center;
-      gap: 20px;
-      flex-shrink: 0;
-    }
-    .logo-link { display: flex; align-items: center; gap: 10px; }
-    .logo-link img { height: 36px; object-fit: contain; filter: brightness(0) invert(1); }
-    .logo-link span { font-size: 20px; font-weight: 900; letter-spacing: 1px; }
-    .btn-home {
-      background: var(--neon); color: #0F2419; font-weight: 700;
-      padding: 7px 16px; border-radius: 4px; font-size: 14px;
-      transition: filter 0.15s; white-space: nowrap;
-    }
-    .btn-home:hover { filter: brightness(1.1); }
-    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; margin-left: auto; }
-    .nav-links a {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.15);
-      color: #fff; font-size: 13px; padding: 6px 14px; border-radius: 4px;
-      transition: background 0.15s, color 0.15s; white-space: nowrap;
-    }
-    .nav-links a:hover, .nav-links a.active {
-      background: var(--neon); color: #0F2419; font-weight: 700; border-color: var(--neon);
-    }
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
-    /* Main / Sub-content */
-    .sub-content {
-      flex: 1;
-      background: var(--green-darker);
-      padding: 48px 60px;
-    }
-    .sub-inner {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
+      body {
+        font-family: var(--font);
+        background: var(--bg);
+        color: var(--text);
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+      }
 
-    /* Category header bar */
-    .cat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 32px;
-    }
-    .cat-title {
-      font-size: 22px;
-      font-weight: 900;
-      color: #fff;
-    }
-    .cat-meta {
-      display: flex;
-      align-items: center;
-      gap: 0;
-    }
-    .cat-all {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-      transition: color 0.15s;
-    }
-    .cat-all:hover { color: var(--neon); }
-    .cat-count {
-      font-size: 13px;
-      color: rgba(255,255,255,0.5);
-    }
+      a { text-decoration: none; color: inherit; }
 
-    /* Post grid */
-    .post-grid {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 24px;
-    }
-    .post-card {
-      width: calc(33.333% - 16px);
-      background: var(--green-dark);
-      border-radius: 10px;
-      overflow: hidden;
-      cursor: pointer;
-      transition: transform 0.2s, box-shadow 0.2s;
-      text-decoration: none;
-      color: inherit;
-      display: block;
-    }
-    .post-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 12px 32px rgba(0,0,0,0.4);
-    }
-    .card-thumb {
-      height: 200px;
-      overflow: hidden;
-      background: #163322;
-    }
-    .card-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .card-body {
-      padding: 16px;
-    }
-    .card-cat {
-      display: block;
-      font-size: 11px;
-      color: var(--neon);
-      margin-bottom: 6px;
-    }
-    .card-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.4;
-      margin-bottom: 8px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-desc {
-      font-size: 12px;
-      color: rgba(255,255,255,0.6);
-      line-height: 1.5;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .card-date {
-      display: block;
-      font-size: 11px;
-      color: rgba(255,255,255,0.4);
-      margin-top: 10px;
-    }
+      /* ── HEADER ── */
+      .site-header {
+        position: sticky; top: 0; z-index: 100;
+        background: rgba(7,16,10,0.92);
+        backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+        border-bottom: 1px solid var(--border);
+        height: 68px; padding: 0 40px;
+        display: flex; align-items: center; flex-shrink: 0;
+      }
+      .logo-link { display: flex; align-items: center; margin-right: 28px; flex-shrink: 0; }
+      .logo-link span { font-family: "Inter", sans-serif; font-size: 17px; font-weight: 900; letter-spacing: 1.5px; color: var(--text); }
+      .logo-link .logo-dot { color: var(--accent); }
+      .logo-link img { display: none; }
+      .header-sep { width: 1px; height: 20px; background: rgba(255,255,255,0.12); margin: 0 20px 0 0; flex-shrink: 0; }
+      .btn-home { font-size: 12.5px; font-weight: 500; color: var(--text-mid); white-space: nowrap; transition: color 0.15s; }
+      .btn-home:hover { color: var(--text); }
+      .nav-links { display: flex; gap: 2px; margin-left: auto; }
+      .nav-links a {
+        font-size: 13px; font-weight: 500; color: var(--text-mid);
+        padding: 7px 13px; border-radius: 6px;
+        transition: color 0.15s, background 0.15s;
+        white-space: nowrap; background: none; border: none;
+      }
+      .nav-links a:hover, .nav-links a.active {
+        color: var(--accent); background: rgba(184,255,0,0.07); font-weight: 600;
+      }
 
+      /* ── PAGE HEADER ── */
+      .page-hero {
+        padding: 48px 48px 36px;
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+      }
+      .page-hero-eyebrow {
+        font-size: 9.5px; font-weight: 600; letter-spacing: 4px;
+        text-transform: uppercase; color: var(--accent); opacity: 0.75; margin-bottom: 8px;
+      }
+      .page-hero-title {
+        font-family: "Inter", "Noto Sans KR", sans-serif;
+        font-size: 32px; font-weight: 900; letter-spacing: -0.5px; color: var(--text);
+        margin-bottom: 6px;
+      }
+      .page-hero-desc { font-size: 13.5px; color: var(--text-mid); line-height: 1.6; }
 
-    /* Footer */
-    .site-footer {
-      background: #091510; border-top: 1px solid rgba(255,255,255,0.07);
-      text-align: center; padding: 16px;
-      font-size: 12px; color: rgba(255,255,255,0.5);
-    }
+      /* ── FILTER BAR ── */
+      .filter-section {
+        max-width: 1200px; margin: 0 auto; width: 100%;
+        padding: 0 48px 28px;
+        border-bottom: 1px solid var(--border);
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        flex-wrap: wrap;
+      }
+      .filter-bar { display: flex; gap: 7px; flex-wrap: wrap; }
+      .filter-pill {
+        font-family: var(--font);
+        font-size: 12px; font-weight: 600;
+        padding: 7px 18px; border-radius: 100px;
+        border: 1px solid var(--border);
+        background: none; color: var(--text-mid);
+        cursor: pointer; transition: border-color 0.15s, color 0.15s, background 0.15s;
+      }
+      .filter-pill:hover { border-color: rgba(184,255,0,0.4); color: var(--text); }
+      .filter-pill.active {
+        border-color: var(--accent); color: var(--accent);
+        background: rgba(184,255,0,0.07);
+      }
+      .filter-count { font-size: 12px; color: var(--text-low); white-space: nowrap; }
 
-    /* Bottom tab bar */
-    .tab-bar { background: #fff; border-top: 1px solid #e0e0e0; display: flex; flex-shrink: 0; }
-    .tab-bar a {
-      flex: 1; padding: 14px 8px; text-align: center;
-      font-size: 14px; font-weight: 500; color: #333;
-      border-right: 1px solid #eee; transition: color 0.15s, background 0.15s; white-space: nowrap;
-    }
-    .tab-bar a:last-child { border-right: none; }
-    .tab-bar a:hover, .tab-bar a.active { color: var(--green-dark); background: #f4f9f6; font-weight: 700; }
+      /* ── GALLERY ── */
+      .gallery-section { padding: 32px 0 60px; }
+      .gallery-inner { max-width: 1200px; margin: 0 auto; padding: 0 48px; }
 
-    @media (max-width: 1024px) {
-      .post-card { width: calc(50% - 12px); }
-    }
-    @media (max-width: 768px) {
-      .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
-      .nav-links { display: none; }
-      .sub-content { padding: 20px; }
-      .post-card { width: 100%; }
-      .tab-bar a { font-size: 12px; padding: 12px 4px; }
-    }
-  </style>
-</head>
-<body>
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+      }
 
-<header class="site-header">
-  <a class="logo-link" href="../index.html">
-    <img src="../images/logo.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
-    <span>FELT_WRAP</span>
-  </a>
-  <a class="btn-home" href="../index.html">← 홈</a>
-  <nav class="nav-links">
-    <a href="intro.html">랩핑지 소개</a>
-    <a href="car.html" class="active">자동차랩핑</a>
-    <a href="point.html">포인트랩핑</a>
-    <a href="bike.html">바이크랩핑</a>
-    <a href="ad.html">광고랩핑</a>
-  </nav>
-</header>
+      .gallery-card {
+        position: relative; overflow: hidden;
+        border-radius: 10px; aspect-ratio: 4 / 3;
+        background: var(--bg-surface);
+        display: block; cursor: pointer;
+      }
+      .gallery-card.hidden { display: none; }
 
-<main class="sub-content">
-  <div class="sub-inner">
+      .gallery-card img {
+        width: 100%; height: 100%;
+        object-fit: cover; display: block;
+        transition: transform 0.48s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      }
+      .gallery-card:hover img { transform: scale(1.07); }
 
-    <div class="cat-header">
-      <span class="cat-title">자동차랩핑</span>
-      <div class="cat-meta">
-        <a href="https://blog.naver.com/feltwrap" target="_blank" class="cat-all">전체보기</a>
-        <span class="cat-count"> 5개의 글</span>
+      /* Bottom gradient + info */
+      .gallery-card-body {
+        position: absolute; inset: 0;
+        background: linear-gradient(to top, rgba(0,0,0,0.86) 0%, rgba(0,0,0,0.12) 40%, transparent 65%);
+        display: flex; flex-direction: column; justify-content: flex-end;
+        padding: 0 20px 18px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      .gallery-card:hover .gallery-card-body { opacity: 1; }
+
+      .gallery-card-cat {
+        font-size: 9.5px; font-weight: 700; letter-spacing: 2.5px;
+        text-transform: uppercase; color: var(--accent); margin-bottom: 5px;
+      }
+      .gallery-card-title {
+        font-size: 14.5px; font-weight: 700; color: #fff; line-height: 1.35;
+        margin-bottom: 10px;
+      }
+      .gallery-card-link {
+        display: inline-flex; align-items: center; gap: 5px;
+        font-size: 11px; font-weight: 600; color: var(--accent);
+        letter-spacing: 0.5px;
+      }
+
+      /* Always-visible bottom label (subtle) */
+      .gallery-card-label {
+        position: absolute; bottom: 0; left: 0; right: 0;
+        padding: 10px 14px 12px;
+        background: linear-gradient(to top, rgba(0,0,0,0.65) 0%, transparent 100%);
+        font-size: 12.5px; font-weight: 600; color: rgba(255,255,255,0.88);
+        line-height: 1.3;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+      }
+      .gallery-card:hover .gallery-card-label { opacity: 0; }
+
+      /* ── FOOTER ── */
+      .site-footer {
+        background: #040b06; border-top: 1px solid var(--border);
+        text-align: center; padding: 18px;
+        font-size: 12px; color: var(--text-low); letter-spacing: 0.3px;
+      }
+
+      @media (max-width: 1024px) { .gallery-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 768px) {
+        .site-header { padding: 0 16px; }
+        .nav-links { display: none; }
+        .page-hero { padding: 32px 16px 24px; }
+        .filter-section { padding: 0 16px 20px; }
+        .gallery-inner { padding: 0 16px; }
+        .page-hero-title { font-size: 24px; }
+        .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+        .gallery-card-label { font-size: 11.5px; }
+      }
+      @media (max-width: 480px) {
+        .gallery-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+
+    <header class="site-header">
+      <a class="logo-link" href="../index.html">
+        <span>FELT<span class="logo-dot">_</span>WRAP</span>
+      </a>
+      <div class="header-sep"></div>
+      <a class="btn-home" href="../index.html">← Home</a>
+      <nav class="nav-links">
+        <a href="intro.html">랩핑지 소개</a>
+        <a href="car.html" class="active">자동차랩핑</a>
+        <a href="point.html">포인트랩핑</a>
+        <a href="bike.html">바이크랩핑</a>
+        <a href="ad.html">광고랩핑</a>
+      </nav>
+    </header>
+
+    <div class="page-hero">
+      <p class="page-hero-eyebrow">Gallery</p>
+      <h1 class="page-hero-title">자동차랩핑</h1>
+      <p class="page-hero-desc">전체랩핑, 부분랩핑, PPF, 크롬죽이기 — 모든 시공 작업을 확인하세요.</p>
+    </div>
+
+    <div class="filter-section">
+      <div class="filter-bar">
+        <button class="filter-pill active" data-filter="all">전체</button>
+        <button class="filter-pill" data-filter="full">전체랩핑</button>
+        <button class="filter-pill" data-filter="ppf">PPF</button>
+        <button class="filter-pill" data-filter="chrome">크롬죽이기</button>
       </div>
+      <span class="filter-count" id="countLabel">5 works</span>
     </div>
 
-    <div class="post-grid">
+    <section class="gallery-section">
+      <div class="gallery-inner">
+        <div class="gallery-grid" id="galleryGrid">
 
-      <a href="https://blog.naver.com/feltwrap/224309813856" target="_blank" class="post-card">
-        <div class="card-thumb">
-          <img src="../images/KakaoTalk_20260608_145751699_26.jpg" alt="쏘렌토 고광택 전체랩핑"
-               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
-        </div>
-        <div class="card-body">
-          <span class="card-cat">전체랩핑,부분랩핑</span>
-          <h3 class="card-title">쏘렌토 고광택 전체랩핑</h3>
-          <p class="card-desc">고광택 전체랩핑 전문점 펠트랩. 쏘렌토 고광택 전체랩핑 작업후기입니다. 깔끔한 마감! 도색같은 랩핑!</p>
-          <span class="card-date">2026. 6. 8. 19:52</span>
-        </div>
-      </a>
+          <a href="https://blog.naver.com/feltwrap/224309813856" target="_blank" class="gallery-card" data-cat="full">
+            <img src="../images/KakaoTalk_20260608_145751699_26.jpg" alt="쏘렌토 고광택 전체랩핑" onerror="this.style.opacity='0'">
+            <div class="gallery-card-body">
+              <span class="gallery-card-cat">Full Wrap · Gloss</span>
+              <span class="gallery-card-title">쏘렌토 고광택 전체랩핑</span>
+              <span class="gallery-card-link">블로그 보기 →</span>
+            </div>
+            <div class="gallery-card-label">쏘렌토 고광택 전체랩핑</div>
+          </a>
 
-      <a href="https://blog.naver.com/feltwrap/224309578443" target="_blank" class="post-card">
-        <div class="card-thumb">
-          <img src="../images/KakaoTalk_20260608_145401394.jpg" alt="bmw 5시리즈 사틴블랙 전체랩핑"
-               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
-        </div>
-        <div class="card-body">
-          <span class="card-cat">전체랩핑,부분랩핑</span>
-          <h3 class="card-title">bmw 5시리즈 사틴블랙 전체랩핑</h3>
-          <p class="card-desc">BMW 5시리즈 사틴블랙 전체랩핑 작업후기. 탈거 후 밑작업을 진행하고 사틴블랙으로 전체랩핑.</p>
-          <span class="card-date">2026. 6. 8. 15:56</span>
-        </div>
-      </a>
+          <a href="https://blog.naver.com/feltwrap/224309578443" target="_blank" class="gallery-card" data-cat="full">
+            <img src="../images/KakaoTalk_20260608_145401394.jpg" alt="BMW 5시리즈 사틴블랙" onerror="this.style.opacity='0'">
+            <div class="gallery-card-body">
+              <span class="gallery-card-cat">Full Wrap · Satin Black</span>
+              <span class="gallery-card-title">BMW 5시리즈 사틴블랙 전체랩핑</span>
+              <span class="gallery-card-link">블로그 보기 →</span>
+            </div>
+            <div class="gallery-card-label">BMW 5시리즈 사틴블랙</div>
+          </a>
 
-      <a href="https://blog.naver.com/feltwrap/224309547627" target="_blank" class="post-card">
-        <div class="card-thumb">
-          <img src="../images/KakaoTalk_20260608_145218739.jpg" alt="모하비 생활보호 PPF 작업"
-               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
-        </div>
-        <div class="card-body">
-          <span class="card-cat">전체랩핑,부분랩핑</span>
-          <h3 class="card-title">모하비 생활보호 PPF 작업</h3>
-          <p class="card-desc">모하비 생활보호 PPF(페인트보호필름) 작업. 도장면을 보호하는 고품질 시공.</p>
-          <span class="card-date">2026. 6. 8. 15:31</span>
-        </div>
-      </a>
+          <a href="https://blog.naver.com/feltwrap/224309547627" target="_blank" class="gallery-card" data-cat="ppf">
+            <img src="../images/KakaoTalk_20260608_145218739.jpg" alt="모하비 생활보호 PPF" onerror="this.style.opacity='0'">
+            <div class="gallery-card-body">
+              <span class="gallery-card-cat">PPF · Paint Protection</span>
+              <span class="gallery-card-title">모하비 생활보호 PPF 작업</span>
+              <span class="gallery-card-link">블로그 보기 →</span>
+            </div>
+            <div class="gallery-card-label">모하비 생활보호 PPF</div>
+          </a>
 
-      <a href="https://blog.naver.com/feltwrap/224293417310" target="_blank" class="post-card">
-        <div class="card-thumb">
-          <img src="../images/KakaoTalk_20260521_183615892.jpg" alt="[양주랩핑] 리와코 랩핑, 데칼랩핑"
-               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
+          <a href="https://blog.naver.com/feltwrap/224293417310" target="_blank" class="gallery-card" data-cat="full">
+            <img src="../images/KakaoTalk_20260521_183615892.jpg" alt="리와코 랩핑 데칼랩핑" onerror="this.style.opacity='0'">
+            <div class="gallery-card-body">
+              <span class="gallery-card-cat">Full Wrap · Decal</span>
+              <span class="gallery-card-title">[양주랩핑] 리와코 랩핑, 데칼랩핑</span>
+              <span class="gallery-card-link">블로그 보기 →</span>
+            </div>
+            <div class="gallery-card-label">리와코 랩핑, 데칼랩핑</div>
+          </a>
+
+          <a href="https://blog.naver.com/feltwrap/224281991585" target="_blank" class="gallery-card" data-cat="chrome">
+            <img src="../images/KakaoTalk_20260511_172336594_08.jpg" alt="산타페 TM 크롬죽이기" onerror="this.style.opacity='0'">
+            <div class="gallery-card-body">
+              <span class="gallery-card-cat">Partial · Chrome Delete</span>
+              <span class="gallery-card-title">산타페 TM 크롬죽이기</span>
+              <span class="gallery-card-link">블로그 보기 →</span>
+            </div>
+            <div class="gallery-card-label">산타페 TM 크롬죽이기</div>
+          </a>
+
         </div>
-        <div class="card-body">
-          <span class="card-cat">전체랩핑,부분랩핑</span>
-          <h3 class="card-title">[양주랩핑] 리와코 랩핑, 데칼랩핑</h3>
-          <p class="card-desc">양주랩핑 전문점 펠트랩. 리와코 랩핑 및 데칼랩핑 작업후기입니다.</p>
-          <span class="card-date">2026. 5. 22. 13:58</span>
-        </div>
-      </a>
+      </div>
+    </section>
 
-      <a href="https://blog.naver.com/feltwrap/224281991585" target="_blank" class="post-card">
-        <div class="card-thumb">
-          <img src="../images/KakaoTalk_20260511_172336594_08.jpg" alt="양주랩핑 산타페 TM 크롬죽이기"
-               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
-        </div>
-        <div class="card-body">
-          <span class="card-cat">전체랩핑,부분랩핑</span>
-          <h3 class="card-title">양주랩핑 산타페 TM 크롬죽이기</h3>
-          <p class="card-desc">산타페 TM 크롬 부위 랩핑(크롬죽이기) 작업. 세련된 마감으로 완성.</p>
-          <span class="card-date">2026. 5. 11. 17:33</span>
-        </div>
-      </a>
+    <footer class="site-footer">
+      © 2026 FELT_WRAP &nbsp;|&nbsp; 경기도 양주시 은현면 운하로 103, 2층 201호 &nbsp;|&nbsp; 010.8330.8286
+    </footer>
 
-    </div>
+    <script>
+      const pills      = document.querySelectorAll('.filter-pill');
+      const cards      = document.querySelectorAll('#galleryGrid .gallery-card');
+      const countLabel = document.getElementById('countLabel');
 
-  </div>
-</main>
+      pills.forEach(pill => {
+        pill.addEventListener('click', function () {
+          pills.forEach(p => p.classList.remove('active'));
+          this.classList.add('active');
 
-<footer class="site-footer">
-  © 2026 FELT_WRAP | 경기도 양주시 은현면 운하로 103, 2층 201호 | 010.8330.8286
-</footer>
+          const filter = this.dataset.filter;
+          let visible = 0;
+          cards.forEach(card => {
+            const match = filter === 'all' || card.dataset.cat === filter;
+            card.classList.toggle('hidden', !match);
+            if (match) visible++;
+          });
+          countLabel.textContent = visible + ' work' + (visible !== 1 ? 's' : '');
+        });
+      });
+    </script>
 
-</body>
+  </body>
 </html>

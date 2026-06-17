@@ -1,243 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ko">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FELT_WRAP — 최상의 퀄리티 차량 랩핑</title>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green-dark: #1A3D2B;
-      --green-darker: #0F2419;
-      --neon: #B8FF00;
-      --font: 'Noto Sans KR', sans-serif;
-    }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FELT_WRAP — Gallery</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Noto+Sans+KR:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
 
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      font-family: var(--font);
-      background: var(--green-darker);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
-
-    a { text-decoration: none; color: inherit; }
-
-    /* ── HERO ── */
-    .hero {
-      width: 100%;
-      line-height: 0;
-      background: #0d0d0a;
-    }
-
-    .hero-img {
-      width: 100%;
-      display: block;
-    }
-
-    /* ── CTA 띠 ── */
-    .cta-bar {
-      background: #0F2419;
-      border-top: 2px solid rgba(184,255,0,0.2);
-      border-bottom: 1px solid rgba(255,255,255,0.07);
-      width: 100%;
-    }
-
-    .cta-bar-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 28px 52px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .cta-left {
-      display: flex;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .cta-label {
-      border: 1.5px solid rgba(255,255,255,0.45);
-      border-radius: 24px;
-      padding: 6px 18px;
-      font-size: 11px;
-      font-weight: 700;
-      color: #fff;
-      line-height: 1.6;
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .cta-phone {
-      font-size: 28px;
-      font-weight: 900;
-      color: #fff;
-      letter-spacing: 0.5px;
-    }
-
-    /* 버튼 래퍼 */
-    .btn-reservation-wrap {
-      position: relative;
-      display: inline-flex;
-      flex-shrink: 0;
-    }
-
-    /* 버튼 본체 */
-    .btn-reservation {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 14px 34px;
-      background: linear-gradient(135deg, #B8FF00 0%, #80d400 100%);
-      color: #0F2419;
-      font-size: 15px;
-      font-weight: 900;
-      border-radius: 8px;
-      text-decoration: none;
-      letter-spacing: 0.3px;
-      font-family: 'Noto Sans KR', sans-serif;
-      white-space: nowrap;
-      box-shadow: 0 4px 20px rgba(184,255,0,0.4);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
-    }
-    .btn-reservation:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 28px rgba(184,255,0,0.55);
-    }
-
-    /* 캘린더 아이콘 */
-    .btn-icon {
-      width: 18px;
-      height: 18px;
-      flex-shrink: 0;
-    }
-
-    /* 펄스 뱃지 */
-    .pulse-dot {
-      position: absolute;
-      top: -4px;
-      right: -4px;
-      width: 12px;
-      height: 12px;
-    }
-    .pulse-dot::before,
-    .pulse-dot::after {
-      content: '';
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: #ff4444;
-    }
-    .pulse-dot::after {
-      animation: pulse-ring 1.5s ease-out infinite;
-      opacity: 0;
-    }
-    @keyframes pulse-ring {
-      0%   { transform: scale(1); opacity: 0.8; }
-      100% { transform: scale(2.8); opacity: 0; }
-    }
-
-    /* ── BOTTOM TAB BAR ── */
-    .tab-bar {
-      background: #fff;
-      border-top: 1px solid #e0e0e0;
-      display: flex;
-      flex-shrink: 0;
-    }
-
-    .tab-bar a {
-      flex: 1;
-      padding: 16px 8px;
-      text-align: center;
-      font-size: 14px;
-      font-weight: 500;
-      color: #333;
-      border-right: 1px solid #eee;
-      transition: color 0.15s, background 0.15s;
-      white-space: nowrap;
-    }
-
-    .tab-bar a:last-child { border-right: none; }
-
-    .tab-bar a:hover {
-      color: var(--green-dark);
-      background: #f4f9f6;
-      font-weight: 700;
-    }
-
-    /* ── FOOTER ── */
-    .main-footer {
-      background: #0F2419;
-      border-top: 1px solid rgba(255,255,255,0.06);
-      padding: 20px 40px;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 400;
-      color: rgba(255,255,255,0.45);
-      letter-spacing: 0.2px;
-      line-height: 1.6;
-    }
-
-    /* ── 모바일 ── */
-    @media (max-width: 768px) {
-      .tab-bar a { font-size: 12px; padding: 12px 4px; }
-      .cta-bar-inner { padding: 20px 20px; flex-wrap: wrap; gap: 16px; }
-      .cta-left { gap: 12px; }
-      .cta-label { font-size: 9.5px; padding: 5px 12px; }
-      .cta-phone { font-size: 20px; }
-      .btn-reservation { font-size: 13px; padding: 11px 22px; }
-      .btn-icon { width: 16px; height: 16px; }
-      .main-footer { font-size: 11px; padding: 16px 20px; }
-    }
-  </style>
-</head>
-<body>
-
-<!-- ── HERO: 배너 이미지 ── -->
-<section class="hero">
-  <img src="images/00.jpg" alt="FELT_WRAP 배너" class="hero-img" style="width:100%; display:block;">
-</section>
-
-<!-- ── CTA 띠 ── -->
-<div class="cta-bar">
-  <div class="cta-bar-inner">
-    <div class="cta-left">
-      <span class="cta-label">상담 및 시공문의<br>교육문의</span>
-      <span class="cta-phone">010.8330.8286</span>
+    <!-- ── 공지 바 ── -->
+    <div class="notice-bar">
+      <div class="notice-bar__inner">
+        <div class="notice-bar__left">
+          <span>랩핑 문의</span>
+          <span>·</span>
+          <a href="pages/reservation.html">대리점 찾기</a>
+        </div>
+        <div class="notice-bar__right">
+          <span>도움이 필요하신가요?</span>
+          <a href="pages/reservation.html">문의하기 →</a>
+        </div>
+      </div>
     </div>
-    <div class="btn-reservation-wrap">
-      <a href="pages/reservation.html" class="btn-reservation">
-        <svg class="btn-icon" viewBox="0 0 24 24" fill="none"
-             stroke="currentColor" stroke-width="2.2"
-             stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="4" width="18" height="18" rx="3"/>
-          <line x1="16" y1="2" x2="16" y2="6"/>
-          <line x1="8" y1="2" x2="8" y2="6"/>
-          <line x1="3" y1="10" x2="21" y2="10"/>
-        </svg>
-        <span>시공예약</span>
-      </a>
-      <span class="pulse-dot"></span>
+
+    <!-- ── 메인 네비게이션 ── -->
+    <nav class="main-nav">
+      <div class="main-nav__inner">
+
+        <!-- 로고 -->
+        <a class="main-nav__logo" href="index.html">
+          FELT<span class="dot">_</span>WRAP
+        </a>
+
+        <!-- 메뉴 -->
+        <ul class="main-nav__links">
+          <li><a href="index.html">홈</a></li>
+          <li><a href="pages/intro.html">소개</a></li>
+          <li class="has-dropdown">
+            <a href="#">
+              서비스
+              <svg class="chevron-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+              </svg>
+            </a>
+            <div class="dropdown">
+              <a href="pages/car.html">자동차랩핑</a>
+              <a href="pages/bike.html">바이크랩핑</a>
+              <a href="pages/point.html">포인트랩핑</a>
+              <a href="pages/ad.html">광고랩핑</a>
+              <a href="pages/intro.html">랩핑지 소개</a>
+            </div>
+          </li>
+          <li><a href="index.html" class="active">갤러리</a></li>
+          <li><a href="pages/reservation.html">예약</a></li>
+          <li><a href="pages/reservation.html">연락처</a></li>
+        </ul>
+
+        <!-- 우측 액션 -->
+        <div class="main-nav__actions">
+          <a href="tel:01083308286" class="main-nav__phone">010.8330.8286</a>
+          <a href="pages/reservation.html" class="main-nav__reserve">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3"/>
+              <line x1="16" y1="2" x2="16" y2="6"/>
+              <line x1="8" y1="2" x2="8" y2="6"/>
+              <line x1="3" y1="10" x2="21" y2="10"/>
+            </svg>
+            시공예약
+          </a>
+        </div>
+
+      </div>
+    </nav>
+
+    <!-- ── 히어로 ── -->
+    <section class="hero" style="background-image: url('images/KakaoTalk_20260608_145401394.jpg')">
+      <div class="hero__overlay"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow">FELT_WRAP Studio · 경기 양주</p>
+        <h1 class="hero__title">GALLERY</h1>
+        <p class="hero__subtitle">다양한 작업물과 시공 디자인을 확인하세요</p>
+      </div>
+    </section>
+
+    <!-- ── 소개 텍스트 바 ── -->
+    <div class="intro-bar">
+      <div class="intro-bar__inner">
+        펠트랩은 <strong>차량 랩핑 전문 스튜디오</strong>로, 고광택 · 사틴 · 무광 · PPF · 데칼 등 다양한 시공 서비스를 제공합니다.
+        경기도 양주 기반의 전문 기술팀이 최고의 품질로 완성해 드립니다.
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- ── 하단 탭 바 ── -->
-<nav class="tab-bar">
-  <a href="pages/intro.html">랩핑지 소개</a>
-  <a href="pages/car.html">자동차랩핑</a>
-  <a href="pages/point.html">포인트랩핑</a>
-  <a href="pages/bike.html">바이크랩핑</a>
-  <a href="pages/ad.html">광고랩핑</a>
-</nav>
+    <!-- ── 갤러리 레이아웃 ── -->
+    <div class="gallery-layout">
 
-<footer class="main-footer">
-  © 2026 FELT_WRAP &nbsp;|&nbsp; 경기도 양주시 은현면 운하로 103, 2층 201호 &nbsp;|&nbsp; 010.8330.8286
-</footer>
+      <!-- 좌측 필터 사이드바 (JS가 렌더링) -->
+      <aside class="sidebar" id="filterSidebar">
+        <button class="sidebar__close" id="sidebarCloseBtn" aria-label="닫기">×</button>
+      </aside>
 
-</body>
+      <!-- 우측 갤러리 메인 -->
+      <section class="gallery-main">
+
+        <!-- 툴바 -->
+        <div class="gallery-toolbar">
+          <div class="gallery-toolbar__left">
+            <!-- 모바일에서만 표시되는 필터 버튼 -->
+            <button class="mobile-filter-btn" id="mobileFilterBtn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="8" y1="12" x2="16" y2="12"/>
+                <line x1="11" y1="18" x2="13" y2="18"/>
+              </svg>
+              필터
+              <span class="filter-badge" id="filterBadge" hidden>0</span>
+            </button>
+            <span class="result-count" id="resultCount">—</span>
+          </div>
+          <div class="gallery-toolbar__right">
+            <label class="sort-label" for="sortSelect">정렬</label>
+            <select class="sort-select" id="sortSelect">
+              <option value="newest">최신순</option>
+              <option value="oldest">오래된순</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- 활성 필터 태그 (JS가 렌더링) -->
+        <div class="active-tags" id="activeTags" hidden></div>
+
+        <!-- 갤러리 그리드 (JS가 렌더링) -->
+        <div class="gallery-grid" id="galleryGrid">
+          <!-- 로딩 플레이스홀더 -->
+          <div style="grid-column:1/-1; padding:40px; text-align:center; color:#9ba89a; font-size:14px;">
+            불러오는 중…
+          </div>
+        </div>
+
+      </section>
+    </div>
+
+    <!-- 모바일 사이드바 오버레이 -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- ── 푸터 ── -->
+    <footer class="site-footer">
+      <div class="footer-top">
+        <div class="footer-inner">
+
+          <!-- 브랜드 -->
+          <div class="footer-brand">
+            <div class="footer-logo">FELT<span>_</span>WRAP</div>
+            <p>경기도 양주시 은현면 운하로 103, 2층 201호</p>
+            <a href="tel:01083308286">010.8330.8286</a>
+            <div class="footer-social">
+              <!-- Instagram -->
+              <a href="https://www.instagram.com/felt_wrap/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="2" width="20" height="20" rx="5"/>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+                </svg>
+              </a>
+              <!-- Naver -->
+              <a href="https://talk.naver.com/ct/wzvzn1m" target="_blank" rel="noopener" aria-label="네이버 톡톡">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                </svg>
+              </a>
+              <!-- KakaoTalk -->
+              <a href="https://place.map.kakao.com/1817357630" target="_blank" rel="noopener" aria-label="카카오톡">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3C6.48 3 2 6.69 2 11.25c0 2.88 1.73 5.42 4.35 6.97L5.5 21l4.13-2.16C10.37 19.28 11.17 19.5 12 19.5c5.52 0 10-3.69 10-8.25S17.52 3 12 3z"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- 링크 -->
+          <div class="footer-links">
+            <div class="footer-links__col">
+              <h4>서비스</h4>
+              <a href="pages/car.html">자동차랩핑</a>
+              <a href="pages/bike.html">바이크랩핑</a>
+              <a href="pages/point.html">포인트랩핑</a>
+              <a href="pages/ad.html">광고랩핑</a>
+              <a href="pages/intro.html">랩핑지 소개</a>
+            </div>
+            <div class="footer-links__col">
+              <h4>문의 채널</h4>
+              <a href="pages/reservation.html">시공예약</a>
+              <a href="https://www.instagram.com/felt_wrap/" target="_blank" rel="noopener">Instagram</a>
+              <a href="https://talk.naver.com/ct/wzvzn1m" target="_blank" rel="noopener">네이버 톡톡</a>
+              <a href="https://place.map.kakao.com/1817357630" target="_blank" rel="noopener">카카오톡</a>
+            </div>
+            <div class="footer-links__col">
+              <h4>갤러리</h4>
+              <a href="index.html">전체 작업물</a>
+              <a href="pages/car.html">자동차</a>
+              <a href="pages/bike.html">바이크</a>
+              <a href="https://blog.naver.com/feltwrap" target="_blank" rel="noopener">네이버 블로그</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="footer-bottom">
+        © 2026 FELT_WRAP. All rights reserved.
+      </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/filters.js"></script>
+    <script src="js/main.js"></script>
+
+  </body>
 </html>
