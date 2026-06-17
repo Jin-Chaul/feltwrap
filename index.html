@@ -81,8 +81,8 @@
     <section class="hero" style="background-image: url('images/KakaoTalk_20260608_145401394.jpg')">
       <div class="hero__overlay"></div>
       <div class="hero__content">
-        <p class="hero__eyebrow">FELT_WRAP Studio · 경기 양주</p>
-        <h1 class="hero__title">GALLERY</h1>
+        <p class="hero__eyebrow">FELT_WRAP 스튜디오 · 경기 양주</p>
+        <h1 class="hero__title">갤러리</h1>
         <p class="hero__subtitle">다양한 작업물과 시공 디자인을 확인하세요</p>
       </div>
     </section>
@@ -99,9 +99,7 @@
     <div class="gallery-layout">
 
       <!-- 좌측 필터 사이드바 (JS가 렌더링) -->
-      <aside class="sidebar" id="filterSidebar">
-        <button class="sidebar__close" id="sidebarCloseBtn" aria-label="닫기">×</button>
-      </aside>
+      <aside class="sidebar" id="filterSidebar"></aside>
 
       <!-- 우측 갤러리 메인 -->
       <section class="gallery-main">
@@ -109,7 +107,6 @@
         <!-- 툴바 -->
         <div class="gallery-toolbar">
           <div class="gallery-toolbar__left">
-            <!-- 모바일에서만 표시되는 필터 버튼 -->
             <button class="mobile-filter-btn" id="mobileFilterBtn">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="4" y1="6" x2="20" y2="6"/>
@@ -121,24 +118,18 @@
             </button>
             <span class="result-count" id="resultCount">—</span>
           </div>
-          <div class="gallery-toolbar__right">
-            <label class="sort-label" for="sortSelect">정렬</label>
-            <select class="sort-select" id="sortSelect">
-              <option value="newest">최신순</option>
-              <option value="oldest">오래된순</option>
-            </select>
-          </div>
         </div>
-
-        <!-- 활성 필터 태그 (JS가 렌더링) -->
-        <div class="active-tags" id="activeTags" hidden></div>
 
         <!-- 갤러리 그리드 (JS가 렌더링) -->
         <div class="gallery-grid" id="galleryGrid">
-          <!-- 로딩 플레이스홀더 -->
-          <div style="grid-column:1/-1; padding:40px; text-align:center; color:#9ba89a; font-size:14px;">
+          <div style="grid-column:1/-1;padding:48px;text-align:center;color:#444;font-size:13px;">
             불러오는 중…
           </div>
+        </div>
+
+        <!-- 더 보기 버튼 -->
+        <div class="load-more-wrap">
+          <button class="load-more-btn" id="loadMoreBtn" hidden>더 보기</button>
         </div>
 
       </section>
