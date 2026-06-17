@@ -45,31 +45,76 @@
       background: var(--neon); color: #0F2419; font-weight: 700; border-color: var(--neon);
     }
 
-    /* Main */
-    .page-main {
+    /* Main / Sub-content */
+    .sub-content {
       flex: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 60px 20px;
+      background: var(--green-darker);
+      padding: 48px 60px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-height: calc(100vh - 72px - 52px);
     }
     .page-title {
-      font-size: 48px; font-weight: 900; color: #fff;
-      position: relative; display: inline-block;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 12px;
     }
     .page-title::after {
-      content: ''; display: block; height: 3px;
-      background: var(--neon); border-radius: 2px; margin-top: 10px;
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 3px;
+      background: var(--neon);
+      border-radius: 2px;
     }
-    .page-sub {
-      font-size: 17px; color: rgba(255,255,255,0.5);
-      margin: 20px 0 36px;
+    .notice-box {
+      margin-top: 48px;
+      background: rgba(184,255,0,0.04);
+      border: 1px dashed rgba(184,255,0,0.3);
+      border-radius: 12px;
+      padding: 48px 64px;
+      text-align: center;
+      max-width: 540px;
+      width: 100%;
     }
-    .btn-back {
-      display: inline-block;
-      background: var(--neon); color: #0F2419; font-weight: 700;
-      font-size: 15px; padding: 12px 32px; border-radius: 6px;
+    .notice-icon {
+      font-size: 48px;
+      margin-bottom: 20px;
+      display: block;
+    }
+    .notice-text1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 10px;
+    }
+    .notice-text2 {
+      font-size: 14px;
+      color: rgba(255,255,255,0.45);
+      line-height: 1.6;
+    }
+    .btn-group {
+      display: flex;
+      gap: 12px;
+      margin-top: 40px;
+    }
+    .btn-primary {
+      background: var(--neon);
+      color: #0F2419;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 11px 28px;
+      border-radius: 6px;
+      text-decoration: none;
       transition: filter 0.15s;
     }
-    .btn-back:hover { filter: brightness(1.1); }
+    .btn-primary:hover { filter: brightness(1.1); }
 
     /* Footer */
     .site-footer {
@@ -91,7 +136,11 @@
     @media (max-width: 768px) {
       .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
       .nav-links { display: none; }
-      .page-title { font-size: 32px; }
+      .sub-content { padding: 32px 20px; }
+      .page-title { font-size: 30px; }
+      .notice-box { padding: 32px 24px; }
+      .btn-group { flex-direction: column; width: 100%; }
+      .btn-primary { width: 100%; text-align: center; }
       .tab-bar a { font-size: 12px; padding: 12px 4px; }
     }
   </style>
@@ -100,7 +149,7 @@
 
 <header class="site-header">
   <a class="logo-link" href="../index.html">
-    <img src="../images/로고.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
+    <img src="../images/logo.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
     <span>FELT_WRAP</span>
   </a>
   <a class="btn-home" href="../index.html">← 홈</a>
@@ -113,10 +162,16 @@
   </nav>
 </header>
 
-<main class="page-main">
+<main class="sub-content">
   <h1 class="page-title">포인트랩핑</h1>
-  <p class="page-sub">준비 중입니다. 곧 업데이트됩니다.</p>
-  <a class="btn-back" href="../index.html">← 홈으로 돌아가기</a>
+  <div class="notice-box">
+    <span class="notice-icon">✨</span>
+    <p class="notice-text1">현재 콘텐츠를 준비 중입니다.</p>
+    <p class="notice-text2">빠른 시일 내에 업데이트 하겠습니다.</p>
+  </div>
+  <div class="btn-group">
+    <a href="../index.html" class="btn-primary">← 홈으로 돌아가기</a>
+  </div>
 </main>
 
 <footer class="site-footer">

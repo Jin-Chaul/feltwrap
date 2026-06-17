@@ -45,31 +45,134 @@
       background: var(--neon); color: #0F2419; font-weight: 700; border-color: var(--neon);
     }
 
-    /* Main */
-    .page-main {
+    /* Main / Sub-content */
+    .sub-content {
       flex: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 60px 20px;
+      background: var(--green-darker);
+      padding: 48px 60px;
     }
-    .page-title {
-      font-size: 48px; font-weight: 900; color: #fff;
-      position: relative; display: inline-block;
+    .sub-inner {
+      max-width: 1200px;
+      margin: 0 auto;
     }
-    .page-title::after {
-      content: ''; display: block; height: 3px;
-      background: var(--neon); border-radius: 2px; margin-top: 10px;
+
+    /* Page title bar */
+    .page-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 40px;
     }
-    .page-sub {
-      font-size: 17px; color: rgba(255,255,255,0.5);
-      margin: 20px 0 36px;
+    .page-bar-title {
+      font-size: 24px;
+      font-weight: 900;
+      color: #fff;
     }
-    .btn-back {
-      display: inline-block;
-      background: var(--neon); color: #0F2419; font-weight: 700;
-      font-size: 15px; padding: 12px 32px; border-radius: 6px;
-      transition: filter 0.15s;
+    .page-bar-meta {
+      display: flex;
+      align-items: center;
     }
-    .btn-back:hover { filter: brightness(1.1); }
+    .page-bar-all {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+      transition: color 0.15s;
+    }
+    .page-bar-all:hover { color: var(--neon); }
+    .page-bar-count {
+      font-size: 13px;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--neon);
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(184,255,0,0.25);
+      margin-bottom: 20px;
+    }
+
+    /* Card grid */
+    .card-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+    }
+    .post-card {
+      width: calc(33.333% - 16px);
+      background: var(--green-dark);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      text-decoration: none;
+      display: block;
+      color: inherit;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .post-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.5);
+    }
+    .card-thumb {
+      height: 200px;
+      overflow: hidden;
+      background: #163322;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .card-body {
+      padding: 16px;
+    }
+    .card-cat {
+      display: block;
+      font-size: 11px;
+      color: var(--neon);
+      margin-bottom: 6px;
+    }
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-desc {
+      font-size: 12px;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.5;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .card-date {
+      display: block;
+      font-size: 11px;
+      color: rgba(255,255,255,0.35);
+      margin-top: 10px;
+    }
+
+    /* Coming-soon notice box */
+    .notice-box {
+      margin-top: 40px;
+      background: rgba(184,255,0,0.05);
+      border: 1px dashed rgba(184,255,0,0.3);
+      border-radius: 8px;
+      padding: 24px 32px;
+      text-align: center;
+      font-size: 14px;
+      color: rgba(255,255,255,0.5);
+    }
+
 
     /* Footer */
     .site-footer {
@@ -91,7 +194,8 @@
     @media (max-width: 768px) {
       .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
       .nav-links { display: none; }
-      .page-title { font-size: 32px; }
+      .sub-content { padding: 24px 20px; }
+      .post-card { width: 100%; }
       .tab-bar a { font-size: 12px; padding: 12px 4px; }
     }
   </style>
@@ -100,7 +204,7 @@
 
 <header class="site-header">
   <a class="logo-link" href="../index.html">
-    <img src="../images/로고.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
+    <img src="../images/logo.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
     <span>FELT_WRAP</span>
   </a>
   <a class="btn-home" href="../index.html">← 홈</a>
@@ -113,10 +217,39 @@
   </nav>
 </header>
 
-<main class="page-main">
-  <h1 class="page-title">바이크랩핑</h1>
-  <p class="page-sub">준비 중입니다. 곧 업데이트됩니다.</p>
-  <a class="btn-back" href="../index.html">← 홈으로 돌아가기</a>
+<main class="sub-content">
+  <div class="sub-inner">
+
+    <div class="page-bar">
+      <span class="page-bar-title">바이크랩핑</span>
+      <div class="page-bar-meta">
+        <a href="https://blog.naver.com/feltwrap" target="_blank" class="page-bar-all">전체보기</a>
+        <span class="page-bar-count"> 1개의 글</span>
+      </div>
+    </div>
+
+    <div class="section-label">데칼 · 랩핑</div>
+
+    <div class="card-grid">
+
+      <a href="https://blog.naver.com/feltwrap/224293417310" target="_blank" class="post-card">
+        <div class="card-thumb">
+          <img src="../images/KakaoTalk_20260521_183615892.jpg" alt="[양주랩핑] 리와코 랩핑, 데칼랩핑"
+               onerror="this.style.display='none'; this.parentElement.style.background='#163322';">
+        </div>
+        <div class="card-body">
+          <span class="card-cat">데칼랩핑</span>
+          <h3 class="card-title">[양주랩핑] 리와코 랩핑, 데칼랩핑</h3>
+          <p class="card-desc">양주 전문 랩핑샵 펠트랩. 리와코 랩핑 및 데칼랩핑 시공 작업후기입니다.</p>
+          <span class="card-date">2026. 5. 22.</span>
+        </div>
+      </a>
+
+    </div>
+
+    <div class="notice-box">🏍️ 바이크랩핑 작업이 계속 추가될 예정입니다.</div>
+
+  </div>
 </main>
 
 <footer class="site-footer">

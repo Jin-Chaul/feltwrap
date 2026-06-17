@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -46,30 +46,108 @@
     }
 
     /* Main */
-    .page-main {
+    .sub-content {
       flex: 1;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 60px 20px;
+      background: var(--green-darker);
+      min-height: calc(100vh - 72px - 52px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 20px;
     }
+
     .page-title {
-      font-size: 48px; font-weight: 900; color: #fff;
-      position: relative; display: inline-block;
+      font-size: 42px;
+      font-weight: 900;
+      color: #fff;
+      position: relative;
+      display: inline-block;
+      margin-bottom: 12px;
     }
     .page-title::after {
-      content: ''; display: block; height: 3px;
-      background: var(--neon); border-radius: 2px; margin-top: 10px;
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 3px;
+      background: var(--neon);
+      border-radius: 2px;
     }
-    .page-sub {
-      font-size: 17px; color: rgba(255,255,255,0.5);
-      margin: 20px 0 36px;
+
+    .sub-desc {
+      font-size: 15px;
+      color: rgba(255,255,255,0.6);
+      margin-top: 20px;
+      margin-bottom: 48px;
+      text-align: center;
     }
-    .btn-back {
-      display: inline-block;
-      background: var(--neon); color: #0F2419; font-weight: 700;
-      font-size: 15px; padding: 12px 32px; border-radius: 6px;
-      transition: filter 0.15s;
+
+    /* SNS Cards */
+    .sns-grid {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
     }
-    .btn-back:hover { filter: brightness(1.1); }
+
+    .sns-card {
+      width: 200px;
+      background: var(--green-dark);
+      border-radius: 14px;
+      padding: 36px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1.5px solid rgba(255,255,255,0.08);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      color: inherit;
+    }
+    .sns-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 36px rgba(0,0,0,0.4);
+      border-color: rgba(184,255,0,0.4);
+    }
+
+    .sns-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .sns-icon img { width: 34px; height: 34px; object-fit: contain; }
+
+    .sns-name { font-size: 16px; font-weight: 700; color: #fff; }
+    .sns-desc { font-size: 12px; color: rgba(255,255,255,0.5); }
+    .sns-badge {
+      background: rgba(184,255,0,0.12);
+      border: 1px solid rgba(184,255,0,0.3);
+      color: var(--neon);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 12px;
+      border-radius: 20px;
+    }
+
+    /* Phone box */
+    .phone-box {
+      margin-top: 40px;
+      background: rgba(184,255,0,0.05);
+      border: 1px dashed rgba(184,255,0,0.25);
+      border-radius: 10px;
+      padding: 20px 40px;
+      text-align: center;
+    }
+    .phone-label { font-size: 13px; color: rgba(255,255,255,0.5); margin-bottom: 6px; }
+    .phone-number { font-size: 24px; font-weight: 900; color: #fff; letter-spacing: 0.5px; }
+
 
     /* Footer */
     .site-footer {
@@ -78,21 +156,13 @@
       font-size: 12px; color: rgba(255,255,255,0.5);
     }
 
-    /* Bottom tab bar */
-    .tab-bar { background: #fff; border-top: 1px solid #e0e0e0; display: flex; flex-shrink: 0; }
-    .tab-bar a {
-      flex: 1; padding: 14px 8px; text-align: center;
-      font-size: 14px; font-weight: 500; color: #333;
-      border-right: 1px solid #eee; transition: color 0.15s, background 0.15s; white-space: nowrap;
-    }
-    .tab-bar a:last-child { border-right: none; }
-    .tab-bar a:hover, .tab-bar a.active { color: var(--green-dark); background: #f4f9f6; font-weight: 700; }
-
     @media (max-width: 768px) {
       .site-header { padding: 0 16px; height: auto; padding-top: 12px; padding-bottom: 12px; flex-wrap: wrap; }
       .nav-links { display: none; }
-      .page-title { font-size: 32px; }
-      .tab-bar a { font-size: 12px; padding: 12px 4px; }
+      .sns-grid { flex-direction: column; align-items: center; }
+      .sns-card { width: 100%; max-width: 300px; }
+      .phone-box { padding: 16px 20px; }
+      .popup-box { padding: 28px 24px; }
     }
   </style>
 </head>
@@ -100,7 +170,7 @@
 
 <header class="site-header">
   <a class="logo-link" href="../index.html">
-    <img src="../images/로고.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
+    <img src="../images/logo.png" alt="FELT_WRAP 로고" onerror="this.style.display='none'">
     <span>FELT_WRAP</span>
   </a>
   <a class="btn-home" href="../index.html">← 홈</a>
@@ -113,15 +183,57 @@
   </nav>
 </header>
 
-<main class="page-main">
+<main class="sub-content">
   <h1 class="page-title">시공예약</h1>
-  <p class="page-sub">준비 중입니다. 곧 업데이트됩니다.</p>
-  <a class="btn-back" href="../index.html">← 홈으로 돌아가기</a>
+  <p class="sub-desc">아래 채널로 문의 주시면 빠르게 상담해 드립니다.</p>
+
+  <div class="sns-grid">
+
+    <!-- 인스타그램 -->
+    <a href="https://www.instagram.com/felt_wrap/" target="_blank" rel="noopener noreferrer" class="sns-card">
+      <div class="sns-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);">
+        <img src="../images/인스타.png" alt="Instagram"
+             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><rect x=&quot;2&quot; y=&quot;2&quot; width=&quot;20&quot; height=&quot;20&quot; rx=&quot;5&quot;></rect><path d=&quot;M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z&quot;></path><line x1=&quot;17.5&quot; y1=&quot;6.5&quot; x2=&quot;17.51&quot; y2=&quot;6.5&quot;></line></svg>'">
+      </div>
+      <span class="sns-name">Instagram</span>
+      <span class="sns-desc">@feltwrap</span>
+      <span class="sns-badge">바로가기 →</span>
+    </a>
+
+    <!-- 네이버 톡톡 -->
+    <a href="https://talk.naver.com/ct/wzvzn1m?frm=home" target="_blank" rel="noopener noreferrer" class="sns-card">
+      <div class="sns-icon" style="background: #03C75A;">
+        <img src="../images/네이버톡톡.png" alt="네이버 톡톡"
+             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#fff&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z&quot;></path></svg>'">
+      </div>
+      <span class="sns-name">네이버 톡톡</span>
+      <span class="sns-desc">빠른 채팅 상담</span>
+      <span class="sns-badge">바로가기 →</span>
+    </a>
+
+    <!-- 카카오톡 -->
+    <a href="https://place.map.kakao.com/1817357630#blogreview" target="_blank" rel="noopener noreferrer" class="sns-card">
+      <div class="sns-icon" style="background: #FEE500;">
+        <img src="../images/카톡.png" alt="카카오톡"
+             onerror="this.outerHTML='<svg width=&quot;34&quot; height=&quot;34&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;#3C1E1E&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;><path d=&quot;M12 3C6.48 3 2 6.69 2 11.25c0 2.88 1.73 5.42 4.35 6.97L5.5 21l4.13-2.16C10.37 19.28 11.17 19.5 12 19.5c5.52 0 10-3.69 10-8.25S17.52 3 12 3z&quot;></path></svg>'">
+      </div>
+      <span class="sns-name">카카오톡</span>
+      <span class="sns-desc">카카오 채널 상담</span>
+      <span class="sns-badge">바로가기 →</span>
+    </a>
+
+  </div>
+
+  <div class="phone-box">
+    <p class="phone-label">📞 전화 직접 문의</p>
+    <p class="phone-number">010.8330.8286</p>
+  </div>
 </main>
 
 <footer class="site-footer">
   © 2026 FELT_WRAP | 경기도 양주시 은현면 운하로 103, 2층 201호 | 010.8330.8286
 </footer>
+
 
 </body>
 </html>
